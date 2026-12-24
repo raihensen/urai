@@ -18,6 +18,9 @@ export type DropdownProps = {
   buttonLabel?: string;
   buttonProps?: ButtonProps;
   badgeProps?: BadgeProps;
+  /** The trigger at `Button`'s large size, to sit beside large buttons.
+   * The menu's items stay at their one size. */
+  large?: boolean;
 } & React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>;
 
 export const Dropdown = ({
@@ -26,6 +29,7 @@ export const Dropdown = ({
   ButtonIcon,
   buttonProps,
   badgeProps,
+  large = false,
   className,
   children,
   ...props
@@ -162,6 +166,7 @@ export const Dropdown = ({
             aria-expanded={expanded}
             aria-haspopup="true"
             onClick={() => setExpanded(!expanded)}
+            large={large}
             {...buttonProps}
             // After the spread, and merged rather than replaced: a caller
             // passing `buttonProps.className` means "as well as the

@@ -55,8 +55,15 @@
     filter: grayscale(50%);
   }
 
+  /* The prominent size, for a page's main controls. One fixed height for
+   * a label, an icon and a `Dropdown` trigger alike (`Dropdown large`),
+   * so they line up side by side. A menu's items keep their own size. */
   &.large {
-    padding: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    gap: 0.5rem;
+    min-block-size: calc(3rem + 2px);
   }
 
   /* `shape="rounded"` is the default and is the `border-radius` above --

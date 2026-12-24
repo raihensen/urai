@@ -69,6 +69,18 @@ export const Dropdowns = () => (
       itself -- pressing it while open would close and immediately reopen.
       Browsers without anchor positioning get coordinates from JS."
   >
+    <Row label="large, beside a large button">
+      <Dropdown large buttonLabel="Living room" buttonProps={{ alpha: true }}>
+        {["Living room", "Kitchen", "Bedroom"].map(room => (
+          <a key={room} role="menuitem" tabIndex={-1} onClick={e => e.preventDefault()}>
+            {room}
+          </a>
+        ))}
+      </Dropdown>
+      <Button large primary>
+        Add
+      </Button>
+    </Row>
     <Row label='type="button"'>
       <Dropdown
         ButtonIcon={FaGithub}
