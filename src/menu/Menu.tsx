@@ -10,6 +10,9 @@ import styles from "./Menu.module.css";
 export interface MenuProps {
   close: () => void;
   children?: React.ReactNode;
+  /** CSS length (e.g. `"280px"`), for a menu holding wider controls than
+   * plain items. Clamped to the viewport (with the padding). */
+  width?: string;
 }
 
 const MenuContext = React.createContext<{ close: () => void } | null>(null);
@@ -118,14 +121,17 @@ export const MenuHeading = ({ children }: React.PropsWithChildren) => (
   <li className={styles.menuHeading}>{children}</li>
 );
 
-export const Menu = ({ close, ...props }: MenuProps) => {
+export const Menu = ({ close, width, ...props }: MenuProps) => {
   return (
     <MenuContext.Provider value={{ close }}>
       {/* Blocks (and closes on) any touch/click on the content behind the
        * menu -- a plain `onClick` already covers a touch tap too, via the
        * browser's own synthesized click event. */}
       <div className={styles.backdrop} onClick={close} />
-      <div className={styles.menu}>
+      <div
+        className={styles.menu}
+        style={width ? { inlineSize: `min(${width}, 100vw - 2rem)` } : undefined}
+      >
         <header className={styles.menuHeaderBar}>
           <Button
             link

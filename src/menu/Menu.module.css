@@ -18,6 +18,9 @@
   padding-block: 0.5rem;
   padding-inline: 1rem;
   z-index: 1000;
+  /* A long menu scrolls inside itself, never the page behind it. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menuHeaderBar {
